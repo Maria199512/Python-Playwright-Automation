@@ -218,3 +218,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Test reports
+reports/
+test-results/
+playwright-report/
+
+# Screenshots
+screenshots/
+
+# IDE
+.idea/
+
+# Operating system
+.DS_Store
