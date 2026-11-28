@@ -8,11 +8,11 @@ class DashboardPage(BasePage):
         super().__init__(page)
 
         # Dashboard page locators
-        self.dashboard_heading = page.get_by_role("heading", name="Dashboard")
-        self.pim_menu= page.get_by_text("PIM", exact=True)
+        self.dashboard_hdng = page.get_by_role("heading", name="Dashboard")
+        self.pim_menu= page.get_by_role("link", name="PIM")
 
     # Dashboard page actions
     def dashboard_displayed(self):
-        return self.dashboard_heading.is_visible()
-    def pim_module_click(self):
+        return self.dashboard_hdng.is_visible()
+    def pimmodule_click(self):
         self.pim_menu.click()

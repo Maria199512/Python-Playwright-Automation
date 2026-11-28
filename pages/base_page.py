@@ -5,7 +5,7 @@ class BasePage:
         self.page = page
     def navigate_to(self, url:str="/"):
         self.page.goto(url)
-    def get_page_tile(self):
+    def getpg_tile(self):
         return self.page.title()
-    def reload_page(self):
+    def reload_pg(self):
         self.page.reload()

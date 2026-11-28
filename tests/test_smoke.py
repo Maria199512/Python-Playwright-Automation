@@ -6,7 +6,7 @@ from pages.login_page import LoginPage
 def test_verify_orangehrm_login_page(page: Page):
 
     login_pg = LoginPage(page)
-    login_pg.open_login_pg()
+    login_pg.opnlogin_pg()
 
 
 
@@ -15,7 +15,7 @@ def test_verify_orangehrm_login_page(page: Page):
 
     #  Verify page title
     expect(page).to_have_title("OrangeHRM")
-    expect(login_pg.login_heading).to_be_visible()
+    expect(login_pg.login_hdg).to_be_visible()
     expect(login_pg.username).to_be_visible()
     expect(login_pg.password).to_be_visible()
     expect(login_pg.login_btn).to_be_visible()

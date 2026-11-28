@@ -6,7 +6,7 @@ class LoginPage(BasePage):
         super().__init__(page)
 
         #page locators
-        self.login_heading = page.get_by_role("heading", name="Login")
+        self.login_hdg = page.get_by_role("heading", name="Login")
         self.username = page.get_by_placeholder("username")
         self.password = page.get_by_placeholder("password")
         self.login_btn = page.get_by_role("button", name="Login")
@@ -15,17 +15,17 @@ class LoginPage(BasePage):
 
         #Actions
 
-    def open_login_pg(self):
+    def opnlogin_pg(self):
         self.navigate_to("/")
-    def input_username(self, username:str):
+    def enter_username(self, username:str):
         self.username.fill(username)
-    def input_password(self, password:str):
+    def enter_password(self, password:str):
         self.password.fill(password)
     def btn_login(self):
         self.login_btn.click()
 
     def login(self, username:str, password:str):
-        self.input_username(username)
-        self.input_password(password)
+        self.enter_username(username)
+        self.enter_password(password)
         self.btn_login()
 

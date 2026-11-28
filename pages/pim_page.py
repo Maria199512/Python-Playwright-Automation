@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 from pages.base_page import BasePage
 
 
@@ -17,7 +17,13 @@ class PIMPage(BasePage):
 
         self.save_btn = page.get_by_role("button", name="Save")
 
-        self.success_message = page.get_by_text("Successfully Saved", exact=True)
+        self.success_msg = page.get_by_text("Successfully Saved", exact=True)
+
+        # Employee List locators
+        self.employee_name_search = page.get_by_placeholder("Type for hints...").first
+        self.search_btn = page.get_by_role("button", name="Search")
+        self.reset_btn = page.get_by_role("button", name="Reset")
+        self.employee_table = page.locator(".oxd-table-body")
 
     # PIM page actions
     def click_add_employee(self):
@@ -39,3 +45,33 @@ class PIMPage(BasePage):
         self.enter_first_name(first_name)
         self.enter_last_name(last_name)
         self.click_save()
+
+    def search_employee(self, first_name: str):
+        self.employee_name_search.fill(first_name)
+
+        # Select the matching autocomplete suggestion
+        suggestion = self.page.get_by_role("option").filter(has_text=first_name)
+
+        suggestion.click()
+
+        # Click Search
+        self.search_btn.click()
+
+    def get_employee_row(self, first_name: str, last_name: str):
+        return self.employee_table.get_by_role("row").filter(has_text=first_name).filter(has_text=last_name)
+
+    def delete_employee(self, first_name: str, last_name: str):
+        # Find the employee row
+        employee_row = self.get_employee_row(first_name, last_name)
+
+        # # Select the employee checkbox
+
+        employee_checkbox = employee_row.locator("span.oxd-checkbox-input")
+        employee_checkbox.click()
+
+        # Click Delete
+        self.page.get_by_role("button", name="Delete").click()
+
+        # Confirm deletion
+        self.page.get_by_role("button", name="Yes, Delete").click()
+        expect(self.get_employee_row(first_name, last_name)).to_have_count(0)
